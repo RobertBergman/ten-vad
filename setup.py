@@ -17,6 +17,14 @@ class custom_install_command(install):
         if platform.system() == "Linux" and platform.machine() == "x86_64":
             shutil.copy("lib/Linux/x64/libten_vad.so", target_dir)
             print(f"Linux x64 library installed to: {target_dir}")
+        elif platform.system() == "Linux" and platform.machine() in ["aarch64", "armv8l", "arm64"]:
+            shutil.copy("lib/Linux/arm64/libten_vad.so",
+                       os.path.join(target_dir, "libten_vad_arm64.so"))
+            print(f"Linux ARM64 library installed to: {target_dir}")
+        elif platform.system() == "Linux" and platform.machine() in ["armv7l", "armv7", "armhf"]:
+            shutil.copy("lib/Linux/armv7/libten_vad.so",
+                       os.path.join(target_dir, "libten_vad_armv7.so"))
+            print(f"Linux ARMv7 library installed to: {target_dir}")
         elif platform.system() == "Darwin":
             shutil.copy("lib/macOS/ten_vad.framework/Versions/A/ten_vad", 
                        os.path.join(target_dir, "libten_vad"))
