@@ -25,7 +25,7 @@
 <br>
 
 ## Latest News 🔥
-- [2025/11] 🎉 **TEN VAD** now supports **Raspberry Pi**! Run voice activity detection on ARM-based single-board computers including Raspberry Pi 2/3/4/5. See [Raspberry Pi Guide](RASPBERRY_PI.md) for details.
+- [2025/11] 🎉 **TEN VAD** now supports **Raspberry Pi**! Build from source with ONNX Runtime for native ARM64 support on Raspberry Pi 3/4/5. See [Raspberry Pi Guide](RASPBERRY_PI.md) for complete build instructions.
 - [2025/07] 🎉 Exciting news! **TEN VAD** is now **integrated** into [**k2-fsa/sherpa-onnx**](https://github.com/k2-fsa/sherpa-onnx), thanks to the fantastic work by [Fangjun Kuang](https://github.com/csukuangfj)! You can now achieve more precise speech segment extraction and enjoy an enhanced ASR experience! Refer to the [documentation](https://k2-fsa.github.io/sherpa/onnx/vad/ten-vad.html#) and give it a try!
 - [2025/07] We supported **Python inference** on **macOS** and **Windows** with usage of the prebuilt-lib!
 - [2025/06] We **finally** released and **open-sourced** the **ONNX** model and the corresponding **preprocessing code**! Now you can deploy **TEN VAD** on **any platform** and **any hardware architecture**!
@@ -270,9 +270,9 @@ The project supports five major platforms with dynamic library linking.
   <tr>
     <th align="center"> Raspberry Pi </th>
     <td align="center"> libten_vad.so </td>
-    <td align="center"> arm64, armv7 </td>
+    <td align="center"> arm64 (64-bit) </td>
     <td align="center"> Python, C </td>
-    <td> See <a href="RASPBERRY_PI.md">Raspberry Pi Guide</a> </td>
+    <td> Build from source with ONNX Runtime - See <a href="RASPBERRY_PI.md">Raspberry Pi Guide</a> </td>
   </tr>
   <tr>
     <th align="center"> Windows </th>
@@ -414,14 +414,14 @@ from ten_vad import TenVad
 
 #### **Build Scripts**
 
-Located in examples/ directory or examples_onnx/ (for **ONNX** usage on Linux):
+Located in examples/ directory or examples_onnx/ (for **ONNX** usage):
 
-- Linux: build-and-deploy-linux.sh
-- Raspberry Pi: build-and-deploy-raspberry-pi.sh
-- Windows: build-and-deploy-windows.bat
-- macOS: build-and-deploy-mac.sh
-- Android: build-and-deploy-android.sh
-- iOS: build-and-deploy-ios.sh
+- Linux x64: build-and-deploy-linux.sh (examples/)
+- **Raspberry Pi ARM64**: build-and-deploy-raspberry-pi.sh (examples_onnx/) - See [Raspberry Pi Guide](RASPBERRY_PI.md)
+- Windows: build-and-deploy-windows.bat (examples/)
+- macOS: build-and-deploy-mac.sh (examples/)
+- Android: build-and-deploy-android.sh (examples/)
+- iOS: build-and-deploy-ios.sh (examples/)
 
 #### **Dynamic Library Configuration**
 

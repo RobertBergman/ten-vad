@@ -18,13 +18,18 @@ class custom_install_command(install):
             shutil.copy("lib/Linux/x64/libten_vad.so", target_dir)
             print(f"Linux x64 library installed to: {target_dir}")
         elif platform.system() == "Linux" and platform.machine() in ["aarch64", "armv8l", "arm64"]:
-            shutil.copy("lib/Linux/arm64/libten_vad.so",
-                       os.path.join(target_dir, "libten_vad_arm64.so"))
-            print(f"Linux ARM64 library installed to: {target_dir}")
-        elif platform.system() == "Linux" and platform.machine() in ["armv7l", "armv7", "armhf"]:
-            shutil.copy("lib/Linux/armv7/libten_vad.so",
-                       os.path.join(target_dir, "libten_vad_armv7.so"))
-            print(f"Linux ARMv7 library installed to: {target_dir}")
+            # Raspberry Pi and ARM64 Linux systems
+            # Note: pip install is not supported for ARM64
+            # Please build from source with ONNX Runtime. See RASPBERRY_PI.md
+            raise NotImplementedError(
+                "pip install is not supported on ARM64/Raspberry Pi.\n"
+                "Prebuilt Android ARM libraries have page alignment issues on standard Linux.\n"
+                "Please build from source with ONNX Runtime:\n"
+                "  1. git clone https://github.com/TEN-framework/ten-vad.git\n"
+                "  2. cd ten-vad/examples_onnx\n"
+                "  3. ./build-and-deploy-raspberry-pi.sh\n"
+                "See RASPBERRY_PI.md for detailed instructions."
+            )
         elif platform.system() == "Darwin":
             shutil.copy("lib/macOS/ten_vad.framework/Versions/A/ten_vad", 
                        os.path.join(target_dir, "libten_vad"))

@@ -28,7 +28,10 @@ class TenVad:
                 self.vad_library = CDLL(pip_path)
 
         elif platform.system() == "Linux" and platform.machine() in ["aarch64", "armv8l", "arm64"]:
-            # Raspberry Pi 3/4/5 and other Linux ARM64 systems
+            # Raspberry Pi and other Linux ARM64 systems
+            # Note: Prebuilt Android ARM libraries have page alignment issues.
+            # Build from source with ONNX Runtime: See RASPBERRY_PI.md
+            # After building, copy library to ../lib/Linux/arm64/libten_vad.so
             git_path = os.path.join(
                 os.path.dirname(os.path.relpath(__file__)),
                 "../lib/Linux/arm64/libten_vad.so"
@@ -36,26 +39,23 @@ class TenVad:
             if os.path.exists(git_path):
                 self.vad_library = CDLL(git_path)
             else:
-                pip_path = os.path.join(
+                # Try examples_onnx build directory
+                onnx_build_path = os.path.join(
                     os.path.dirname(os.path.relpath(__file__)),
-                    "./ten_vad_library/libten_vad_arm64.so"
+                    "../examples_onnx/build-linux/aarch64/libten_vad.so"
                 )
-                self.vad_library = CDLL(pip_path)
-
-        elif platform.system() == "Linux" and platform.machine() in ["armv7l", "armv7", "armhf"]:
-            # Raspberry Pi 2/3 and other Linux ARMv7 systems
-            git_path = os.path.join(
-                os.path.dirname(os.path.relpath(__file__)),
-                "../lib/Linux/armv7/libten_vad.so"
-            )
-            if os.path.exists(git_path):
-                self.vad_library = CDLL(git_path)
-            else:
-                pip_path = os.path.join(
-                    os.path.dirname(os.path.relpath(__file__)),
-                    "./ten_vad_library/libten_vad_armv7.so"
-                )
-                self.vad_library = CDLL(pip_path)
+                if os.path.exists(onnx_build_path):
+                    self.vad_library = CDLL(onnx_build_path)
+                else:
+                    raise FileNotFoundError(
+                        "ARM64 library not found. Please build from source using ONNX Runtime.\n"
+                        "See RASPBERRY_PI.md for instructions:\n"
+                        "  cd examples_onnx\n"
+                        "  ./build-and-deploy-raspberry-pi.sh\n"
+                        "Then copy the library:\n"
+                        "  mkdir -p lib/Linux/arm64\n"
+                        "  cp examples_onnx/build-linux/aarch64/libten_vad.so lib/Linux/arm64/"
+                    )
 
         elif platform.system() == "Darwin":
             git_path = os.path.join(
