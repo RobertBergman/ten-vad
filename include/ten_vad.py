@@ -26,7 +26,37 @@ class TenVad:
                     "./ten_vad_library/libten_vad.so"
                 )
                 self.vad_library = CDLL(pip_path)
-                
+
+        elif platform.system() == "Linux" and platform.machine() in ["aarch64", "armv8l", "arm64"]:
+            # Raspberry Pi 3/4/5 and other Linux ARM64 systems
+            git_path = os.path.join(
+                os.path.dirname(os.path.relpath(__file__)),
+                "../lib/Linux/arm64/libten_vad.so"
+            )
+            if os.path.exists(git_path):
+                self.vad_library = CDLL(git_path)
+            else:
+                pip_path = os.path.join(
+                    os.path.dirname(os.path.relpath(__file__)),
+                    "./ten_vad_library/libten_vad_arm64.so"
+                )
+                self.vad_library = CDLL(pip_path)
+
+        elif platform.system() == "Linux" and platform.machine() in ["armv7l", "armv7", "armhf"]:
+            # Raspberry Pi 2/3 and other Linux ARMv7 systems
+            git_path = os.path.join(
+                os.path.dirname(os.path.relpath(__file__)),
+                "../lib/Linux/armv7/libten_vad.so"
+            )
+            if os.path.exists(git_path):
+                self.vad_library = CDLL(git_path)
+            else:
+                pip_path = os.path.join(
+                    os.path.dirname(os.path.relpath(__file__)),
+                    "./ten_vad_library/libten_vad_armv7.so"
+                )
+                self.vad_library = CDLL(pip_path)
+
         elif platform.system() == "Darwin":
             git_path = os.path.join(
                 os.path.dirname(os.path.relpath(__file__)),

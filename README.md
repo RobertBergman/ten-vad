@@ -25,6 +25,7 @@
 <br>
 
 ## Latest News 🔥
+- [2025/11] 🎉 **TEN VAD** now supports **Raspberry Pi**! Run voice activity detection on ARM-based single-board computers including Raspberry Pi 2/3/4/5. See [Raspberry Pi Guide](RASPBERRY_PI.md) for details.
 - [2025/07] 🎉 Exciting news! **TEN VAD** is now **integrated** into [**k2-fsa/sherpa-onnx**](https://github.com/k2-fsa/sherpa-onnx), thanks to the fantastic work by [Fangjun Kuang](https://github.com/csukuangfj)! You can now achieve more precise speech segment extraction and enjoy an enhanced ASR experience! Refer to the [documentation](https://k2-fsa.github.io/sherpa/onnx/vad/ten-vad.html#) and give it a try!
 - [2025/07] We supported **Python inference** on **macOS** and **Windows** with usage of the prebuilt-lib!
 - [2025/06] We **finally** released and **open-sourced** the **ONNX** model and the corresponding **preprocessing code**! Now you can deploy **TEN VAD** on **any platform** and **any hardware architecture**!
@@ -221,7 +222,7 @@ We evaluated the RTF (Real-Time Factor) across five distinct platforms, each equ
 
 ### **4. Multiple Programming Languages and Platforms:**
 
-TEN VAD provides cross-platform C compatibility across five operating systems (Linux x64, Windows, macOS, Android, iOS), with Python bindings optimized for Linux x64, with wasm for Web.
+TEN VAD provides cross-platform C compatibility across multiple operating systems (Linux x64/ARM, Windows, macOS, Android, iOS), with Python bindings optimized for Linux (x64/ARM), macOS, and Windows, plus wasm for Web. Now with **Raspberry Pi support**!
 <br>
 <br>
 
@@ -261,10 +262,17 @@ The project supports five major platforms with dynamic library linking.
   <tr>
     <th align="center"> Linux </th>
     <td align="center"> libten_vad.so </td>
-    <td align="center"> x64 </td>
+    <td align="center"> x64, arm64, armv7 </td>
     <td align="center"> Python, C </td>
-    <td rowspan="6">ten_vad.h <br> ten_vad.py <br> ten_vad.js</td>
+    <td rowspan="7">ten_vad.h <br> ten_vad.py <br> ten_vad.js</td>
     <td>  </td>
+  </tr>
+  <tr>
+    <th align="center"> Raspberry Pi </th>
+    <td align="center"> libten_vad.so </td>
+    <td align="center"> arm64, armv7 </td>
+    <td align="center"> Python, C </td>
+    <td> See <a href="RASPBERRY_PI.md">Raspberry Pi Guide</a> </td>
   </tr>
   <tr>
     <th align="center"> Windows </th>
@@ -307,7 +315,7 @@ The project supports five major platforms with dynamic library linking.
 
 ### **Python Usage**
 
-#### **1. Linux / macOS / Windows**
+#### **1. Linux / macOS / Windows / Raspberry Pi**
 
 #### **Requirements**
 
@@ -331,12 +339,14 @@ For **running demo or plotting PR curves**, you have to install the dependencies
 
 `pip install -r ./examples/requirements.txt`
 
-Note that if you did not install **libc++1** (Linux), you have to run the code below to install it:
+Note that if you did not install **libc++1** (Linux x64), you have to run the code below to install it:
 
 ```
 sudo apt update
 sudo apt install libc++1
 ```
+
+**For Raspberry Pi users:** See the dedicated [Raspberry Pi Guide](RASPBERRY_PI.md) for ARM-specific setup instructions.
 
 <br>
 
@@ -407,6 +417,7 @@ from ten_vad import TenVad
 Located in examples/ directory or examples_onnx/ (for **ONNX** usage on Linux):
 
 - Linux: build-and-deploy-linux.sh
+- Raspberry Pi: build-and-deploy-raspberry-pi.sh
 - Windows: build-and-deploy-windows.bat
 - macOS: build-and-deploy-mac.sh
 - Android: build-and-deploy-android.sh
